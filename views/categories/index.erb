@@ -1,0 +1,12 @@
+<!-- Main content -->
+<main>
+    <h1>Kategorier</h1>
+    <% @categories.each do |category| %>
+        <div>
+            <%= category["name"] %>
+        </div>
+    <% end %>
+</main>
+
+<!-- New todos -->
+<%= erb(:"categories/new") %>

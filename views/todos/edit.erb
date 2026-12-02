@@ -1,0 +1,28 @@
+<div class="new-todo">
+    <h1>Redigera Todo</h1>
+    <div>
+        <form class="adding-form" action="/todos/<%= @todo["id"] %>/update" method="post">
+            <label for="todo-name">Titel</label>
+            <input type="text" id="todo-name" name="todo_name" value="<%=@todo["name"]%>">
+            
+            <label for="todo-desc">Beskrivning</label>
+            <input type="text" id="todo-desc" name="todo_description" value="<%=@todo["description"]%>">
+            
+            <div>
+                <label for="category">Kategori</label>
+                <select id="category" name="todo_category_id">
+                    <% @categories.each do |category| %>
+                        <option value="<%= category["id"] %>"
+                            <%= "selected" if category["id"] == @todo["category_id"] %>>
+                        
+                            <%= category["name"] %>
+                        </option>
+                        
+                    <% end %>
+                </select>
+            </div>
+            
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</div>

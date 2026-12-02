@@ -38,6 +38,13 @@ main {
   flex-wrap: wrap;
 }
 
+.new-todo {
+  grid-area: as;
+  background-color: maroon;
+  padding: 0.5em;
+  padding-top: 0;
+}
+
 .todo {
   display: flex;
   flex-direction: column;
@@ -46,13 +53,7 @@ main {
 }
 
 .completed {
-  background-color: green;
-}
-
-aside {
-  grid-area: as;
-  background-color: maroon;
-  padding: 0.5em;
-  padding-top: 0;
+  background-color: rgb(131, 255, 131);
+  color: black;
 }
 

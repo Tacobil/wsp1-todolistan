@@ -20,18 +20,38 @@ class App < Sinatra::Base
         erb(:'todos/index')
     end
 
+    get '/todos/new' do
+        @categories = db.execute('SELECT * FROM categories')
+        erb(:'todos/new')
+    end
+
+    get '/todos/:id/edit' do |id|
+        @todo = db.execute('SELECT * FROM todos WHERE id=?', id).first
+        @categories = db.execute('SELECT * FROM categories')
+        erb(:'todos/edit')
+    end
+
     get '/todos/:id' do |id|
         @todo = db.execute('SELECT * FROM todos WHERE id=?', id).first
         erb(:'todos/show')
     end
 
     post '/todos' do
-        # Ny todo
         t_name = params["todo_name"]
         t_desc = params["todo_description"]
         t_category_id = params["todo_category_id"]
 
         db.execute("INSERT INTO todos (name, description, status, category_id) VALUES (?, ?, 0, ?)", [t_name, t_desc, t_category_id])
+
+        redirect('/todos')
+    end
+
+    post '/todos/:id/update' do |id|
+        name = params["todo_name"]
+        description = params["todo_description"]
+        category_id = params["todo_category_id"]
+        
+        db.execute("UPDATE todos SET name=?, description=?, category_id=? WHERE id =?", [name, description, category_id, id])
 
         redirect('/todos')
     end
@@ -44,12 +64,26 @@ class App < Sinatra::Base
         end
 
         db.execute("UPDATE todos SET status=? WHERE id =?", [new_status, id])
-        puts "STATUS: #{new_status}"
         redirect("/todos")
     end
 
     post '/todos/:id/delete' do |id|
         db.execute('DELETE FROM todos WHERE id=?', id)
         redirect("/todos")
+    end
+    
+    # ------- Category --------
+
+    get '/categories' do
+        @categories = db.execute('SELECT * FROM categories')
+        erb(:"categories/index")
+    end
+
+    post '/categories' do
+        c_name = params["category_name"]
+
+        db.execute("INSERT INTO categories (name) VALUES (?)", [c_name])
+
+        redirect('/categories')
     end
 end

@@ -1,0 +1,23 @@
+<div class="new-todo">
+    <a href="/todos/new"><h1>Ny ToDo</h1></a>
+    <div>
+        <form class="adding-form" action="/todos" method="post">
+            <label for="todo-name">Titel</label>
+            <input type="text" id="todo-name" name="todo_name">
+            
+            <label for="todo-desc">Beskrivning</label>
+            <input type="text" id="todo-desc" name="todo_description">
+            
+            <div>
+                <label for="category">Kategori</label>
+                <select id="category" name="todo_category_id">
+                    <% @categories.each do |category| %>
+                        <option value="<%= category["id"] %>"><%= category["name"] %></option>
+                    <% end %>
+                </select>
+            </div>
+            
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</div>
