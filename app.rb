@@ -13,10 +13,16 @@ class App < Sinatra::Base
       return @db
     end
 
+    get '/' do
+        redirect('/todos')
+    end
+
     get '/todos' do
         @todos = db.execute('SELECT todos.*, categories.name AS category_name 
                             FROM todos INNER JOIN categories ON category_id = categories.id')
         @categories = db.execute('SELECT * FROM categories')
+
+        ap (@todos)
         erb(:'todos/index')
     end
 
@@ -79,6 +85,11 @@ class App < Sinatra::Base
         erb(:"categories/index")
     end
 
+    get '/categories/:id/edit' do |id|
+        @category = db.execute('SELECT * FROM categories WHERE id=?', id).first
+        erb(:"categories/edit")
+    end
+
     post '/categories' do
         c_name = params["category_name"]
 
@@ -86,4 +97,17 @@ class App < Sinatra::Base
 
         redirect('/categories')
     end
+
+    post '/categories/:id/update' do |id|
+        c_name = params["category_name"]
+        db.execute('UPDATE categories SET name=? WHERE id=?', [c_name, id])
+        redirect("/categories")
+    end
+
+    post '/categories/:id/delete' do |id|
+        db.execute('DELETE FROM categories WHERE id=?', id)
+        redirect("/categories")
+    end
+
+    
 end

@@ -1,0 +1,11 @@
+<div class="new-todo">
+    <h1>Redigera kategori</h1>
+    <div>
+        <form class="adding-form" action="/categories/<%= @category["id"] %>/update" method="post">
+            <label for="category-name">Titel</label>
+            <input type="text" id="category-name" name="category_name" value="<%=@category["name"]%>">
+            
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</div>

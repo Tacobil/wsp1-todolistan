@@ -1,9 +1,15 @@
 <!-- Main content -->
+
 <main>
     <h1>Kategorier</h1>
     <% @categories.each do |category| %>
-        <div>
-            <%= category["name"] %>
+        <div class="category">
+            <p><%= category["name"] %></p>
+            <a href="/categories/<%= category["id"] %>/edit"><input type="submit" value="Ändra"></a>
+        
+            <form action="/categories/<%= category["id"] %>/delete" method="post">
+                <input type="submit" value="Ta bort">
+            </form>
         </div>
     <% end %>
 </main>

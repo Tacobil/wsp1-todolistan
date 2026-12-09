@@ -10,7 +10,7 @@
             
             <div>
                 <label for="category">Kategori</label>
-                <select id="category" name="todo_category_id">
+                <select id="category" name="todo_category_id" multiple size="1">
                     <% @categories.each do |category| %>
                         <option value="<%= category["id"] %>"><%= category["name"] %></option>
                     <% end %>

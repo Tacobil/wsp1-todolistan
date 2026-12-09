@@ -52,6 +52,15 @@ main {
   padding: 0.5em;
 }
 
+.category {
+  background-color: #2a2663;
+  padding-left: 0.5em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5em;
+}
+
 .completed {
   background-color: rgb(131, 255, 131);
   color: black;
